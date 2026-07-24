@@ -1,0 +1,46 @@
+{
+  "slug": "tsp-four-thirds",
+  "kind": "harness",
+  "entrypoint": "gap_harness.py",
+  "runtime": "python3-stdlib",
+  "deterministic": true,
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Metric TSP integrality-gap harness: exact Held-Karp DP optimum plus a certified lower bound on the subtour-elimination LP from a deterministic Lagrangian 1-tree ascent.",
+  "python_min_version": "3.9",
+  "network": false,
+  "writes_files": false,
+  "reads_stdin": true,
+  "writes_stdout": true,
+  "max_n": 13,
+  "selftest": "python3 gap_harness.py --selftest",
+  "invocation": "python3 gap_harness.py < instance.json > result.json",
+  "input": {
+    "oneOf": [
+      { "dist": "n x n symmetric matrix of finite nonnegative numbers satisfying the triangle inequality" },
+      { "points": "list of coordinate vectors of equal dimension; Euclidean distances are built from them" }
+    ]
+  },
+  "output": {
+    "n": "integer number of cities",
+    "held_karp": "float, lower bound on the subtour-LP (Held-Karp) optimum",
+    "opt": "float, exact optimal tour length",
+    "gap": "float, opt / held_karp, or null when held_karp is 0",
+    "tour": "list of node indices, starting at 0, start not repeated at the end",
+    "method": "prose describing the algorithms and the direction of the bound",
+    "diagnostics": "object with exact rationals, ascent trace and provenance"
+  },
+  "bound_direction": "lower_bound_on_subtour_lp",
+  "gap_direction": "upper_bound_on_integrality_gap",
+  "gap_claims": "A reported gap <= 4/3 certifies the instance obeys the conjecture. A reported gap > 4/3 certifies nothing and must be confirmed with an exact LP solve.",
+  "errors": ["too_large", "not_metric", "invalid_input", "internal_error"],
+  "exit_codes": {
+    "0": "a JSON object was written to stdout (a result, or a contract error under the \"error\" key)",
+    "1": "selftest failed",
+    "2": "bad command line"
+  },
+  "references": [
+    "M. Held and R. M. Karp, The traveling-salesman problem and minimum spanning trees, Operations Research 18 (1970) 1138-1162",
+    "M. Held and R. M. Karp, The traveling-salesman problem and minimum spanning trees: Part II, Mathematical Programming 1 (1971) 6-25"
+  ]
+}
