@@ -1,0 +1,7 @@
+{
+  "slug": "tsp-four-thirds",
+  "kind": "search",
+  "entrypoint": "gap_search.py",
+  "runtime": "python3-stdlib",
+  "deterministic": true
+}
