@@ -1,0 +1,9 @@
+{
+  "slug": "euler-sum-of-powers",
+  "kind": "search",
+  "entrypoint": "euler_search.py",
+  "runtime": "python3-stdlib",
+  "input": "JSON on stdin — {e_start:int, chunk:int, searched_up_to:int|null}. searched_up_to is the live cursor overlaid from the target state, so a re-picked task resumes.",
+  "output": "JSON on stdout — a contribution: outcome progress with state_update.searched_up_to, or outcome candidate_solution with the witness {bases:[4], target}.",
+  "deterministic": true
+}
