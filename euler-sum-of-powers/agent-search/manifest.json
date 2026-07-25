@@ -1,0 +1,39 @@
+{
+  "slug": "euler-sum-of-powers-agent-search",
+  "kind": "search",
+  "entrypoint": "search.py",
+  "runtime": "python3-stdlib",
+  "input": {
+    "type": "object",
+    "description": "One JSON object on stdin naming the window of e values to search.",
+    "properties": {
+      "e_start": {"type": "integer", "description": "First e value of the window."},
+      "chunk": {"type": "integer", "description": "Window width; search e in [start, start+chunk)."},
+      "searched_up_to": {"type": ["integer", "null"], "description": "Resume cursor from prior runs; if greater than e_start the search begins there instead."}
+    },
+    "required": ["e_start", "chunk"]
+  },
+  "output": {
+    "type": "object",
+    "description": "One JSON object on stdout: progress when the window is clear, candidate_solution on a hit.",
+    "oneOf": [
+      {
+        "properties": {
+          "outcome": {"const": "progress"},
+          "summary": {"type": "string"},
+          "state_update": {"type": "object", "properties": {"searched_up_to": {"type": "integer"}}}
+        }
+      },
+      {
+        "properties": {
+          "outcome": {"const": "candidate_solution"},
+          "summary": {"type": "string"},
+          "bases": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4},
+          "target": {"type": "integer"},
+          "state_update": {"type": "object", "properties": {"searched_up_to": {"type": "integer"}}}
+        }
+      }
+    ]
+  },
+  "deterministic": true
+}
