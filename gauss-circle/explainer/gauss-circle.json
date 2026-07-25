@@ -1,0 +1,32 @@
+{
+  "slug": "gauss-circle",
+  "name": "The Gauss Circle Problem",
+  "subtitle": "Counting lattice points, and the error that won't shrink",
+  "statement": "How many integer grid points lie inside a circle of radius r, and how small can the gap between that count and the area pi times r squared be forced to become?",
+  "tex": "N(r) = \\pi r^2 + E(r), \\quad E(r) = O(r^{1/2 + \\varepsilon})",
+  "background": [
+    "Studied by Carl Friedrich Gauss in the early 1800s, who bounded the error by about r.",
+    "Sierpinski proved the error is O(r^(2/3)) in 1906.",
+    "Huxley reached an exponent of 131/208, about 0.63, in 2003.",
+    "Every improvement creeps toward 1/2, but none has reached it."
+  ],
+  "why": [
+    "The error E(r) oscillates above and below zero forever, slowly widening as r grows.",
+    "The conjecture is that its swings never outgrow the square root of r, an exponent of 1/2.",
+    "Hardy proved in 1915 the error is at least about the square root of r, so the exponent cannot fall below 1/2."
+  ],
+  "impact": [
+    "The model problem for counting whole-number points inside any region.",
+    "Its twin, the Dirichlet divisor problem, sits behind the same barrier.",
+    "The exponential-sum methods invented to attack it now drive analytic number theory.",
+    "Lattice-point counts recur in geometry and physics, from crystals to quantum energy levels."
+  ],
+  "narration": {
+    "title": "How many grid points fit inside a circle? Gauss could count them, but two centuries later nobody can pin down how closely the count tracks the area.",
+    "statement": "Draw a circle of radius r on a grid of whole-number points, and count how many points fall inside. Gauss saw that the count is almost exactly the area, pi times r squared. The real question is the leftover, the gap between the exact count and the smooth area. How small can that error be forced to get?",
+    "background": "Carl Friedrich Gauss studied this in the early eighteen hundreds and showed the error is never much bigger than the radius itself. Ever since, it has been a race to shrink that exponent. In nineteen-oh-six, Sierpinski pushed it down to two-thirds. Almost a century later, in two thousand three, Martin Huxley reached an exponent of about zero point six three. Each step creeps toward one-half, but none has reached it.",
+    "why": "Here is the error itself, plotted as the radius grows. It swings above and below zero, never settling, and slowly gets wider. The conjecture is that these swings never grow faster than the square root of the radius, an exponent of one-half. We know they cannot be tamed any further, because Hardy proved back in nineteen fifteen that the error is forever at least about the square root of the radius. The whole mystery lives in the gap between the proven zero point six three and the hoped-for one-half.",
+    "impact": "This looks like a puzzle about one circle, but it is really the model problem for counting whole-number points inside any shape, the beating heart of analytic number theory. Its twin, the Dirichlet divisor problem, sits behind the very same wall, and the exponential-sum machinery invented to chip away at it now drives a huge swath of the field.",
+    "close": "Verifiable math, chipped away in the open."
+  }
+}
