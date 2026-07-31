@@ -1,0 +1,45 @@
+{
+  "slug": "erdos-gyarfas-witness-checker",
+  "kind": "checker",
+  "entrypoint": "witness_checker.py",
+  "runtime": "python3-stdlib",
+  "input": {
+    "type": "object",
+    "description": "One JSON object on stdin: a candidate graph.",
+    "properties": {
+      "n": {"type": "integer", "description": "Number of vertices, labeled 0..n-1."},
+      "edges": {
+        "type": "array",
+        "description": "Undirected edges as [u, v] pairs.",
+        "items": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2}
+      }
+    },
+    "required": ["n", "edges"]
+  },
+  "output": {
+    "type": "object",
+    "description": "One JSON object on stdout: candidate_solution iff the witness disproves the conjecture, else progress.",
+    "oneOf": [
+      {
+        "properties": {
+          "outcome": {"const": "candidate_solution"},
+          "summary": {"type": "string"},
+          "n": {"type": "integer"},
+          "edges": {"type": "array"},
+          "min_degree": {"type": "integer"},
+          "power_of_two_lengths_checked": {"type": "array", "items": {"type": "integer"}}
+        }
+      },
+      {
+        "properties": {
+          "outcome": {"const": "progress"},
+          "summary": {"type": "string"},
+          "n": {"type": "integer"},
+          "min_degree": {"type": "integer"},
+          "power_of_two_lengths_found": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    ]
+  },
+  "deterministic": true
+}
