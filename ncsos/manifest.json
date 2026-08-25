@@ -1,0 +1,6 @@
+{
+  "runtime": "python3",
+  "entrypoint": "ncsos_degree2_gap_check.py",
+  "description": "Verifies the degree-2 ncSoS integrality-gap witnesses (P_3, triangle, single edge) via exact diagonalization + moment-matrix feasibility checks; optional cvxpy SDP re-solve.",
+  "dependencies": ["numpy", "cvxpy (optional, for the from-scratch SDP re-solve)"]
+}
