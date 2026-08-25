@@ -1,0 +1,7 @@
+{
+  "runtime": "c",
+  "entrypoint": "legendre_variance.c",
+  "build": "cc -O3 -o legendre_variance legendre_variance.c -lm",
+  "run": "./legendre_variance <n_lo> <n_hi> [K] [seed] [--check]",
+  "description": "Segmented sieve: exact prime counts in Legendre intervals (n^2,(n+1)^2), control intervals, and features; CSV out."
+}
