@@ -1,0 +1,6 @@
+{
+  "runtime": "python",
+  "entrypoint": "beurling_selberg_certificate.py",
+  "deps": ["numpy", "scipy", "mpmath", "cvxpy"],
+  "description": "Optimizes a Beurling-Selberg minorant certificate for a prime in (x, x+C*sqrt(x)*(log x)^theta] under RH inputs (first M zeta zeros) and bisects the smallest certifiable theta as a function of basis size and M."
+}
