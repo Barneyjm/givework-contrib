@@ -1,0 +1,1 @@
+{"runtime": "python", "entrypoint": "agsp_tradeoff.py", "deps": ["numpy"], "note": "Exact-diagonalization engine measuring the AALV-AGSP gap-amplification vs locality-blowup tradeoff. Dense-ED limit n<=12; Pauli-expansion limit n<=8. Not executed by author."}
