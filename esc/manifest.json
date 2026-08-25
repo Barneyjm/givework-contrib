@@ -1,0 +1,6 @@
+{
+  "runtime": "python3",
+  "requirements": ["z3-solver", "sympy"],
+  "entrypoint": "esc_identity_synth.py",
+  "description": "Erdos-Straus covering-identity synthesizer (Z3 + sympy). Searches a bounded product-of-linear-forms template for an exact identity 4/p=1/X+1/Y+1/Z on a progression inside a hard square class mod 840; CAS-verifies, brute-checks primes, checks the Bright-Loughran Legendre condition, and reports added natural density."
+}
