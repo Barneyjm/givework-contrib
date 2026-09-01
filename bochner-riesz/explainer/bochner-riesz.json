@@ -1,0 +1,29 @@
+{
+  "name": "Bochner–Riesz Conjecture",
+  "subtitle": "When does gently fading out high frequencies converge?",
+  "statement": "The Bochner–Riesz means of order δ > 0 are bounded on L^p(R^n) exactly when 2n/(n+1+2δ) < p < 2n/(n−1−2δ).",
+  "tex": "\\left(1-\\frac{|\\xi|^2}{R^2}\\right)_+^{\\delta}",
+  "background": [
+    "To sum a Fourier integral you keep frequencies inside a ball of radius R and taper the edge by the factor (1 - |ξ|^2/R^2)_+^δ.",
+    "δ is a smoothing knob: δ = 0 is a razor-sharp cutoff; larger δ fades the edge more gently.",
+    "A sharp cutoff makes the reconstruction overshoot and ring near jumps (a Gibbs effect); enough smoothing tames it."
+  ],
+  "why": [
+    "The allowed exponents form a window around p = 2, symmetric in 1/p: |1/p - 1/2| < (1+2δ)/(2n).",
+    "L^2 (p = 2) always works by Plancherel; the larger δ is, the wider the window of p that stays bounded.",
+    "Past the critical index δ = (n-1)/2 every L^p with 1 < p < ∞ works — that part is a classical theorem.",
+    "The real fight is small δ, below the critical index, where the endpoints are conjectural for n ≥ 3."
+  ],
+  "impact": [
+    "Bochner–Riesz is the summability question at the heart of higher-dimensional Fourier analysis.",
+    "It sits atop a chain: the Bochner–Riesz conjecture would imply the Fourier restriction conjecture, which implies the Kakeya conjecture.",
+    "Proved in the plane (n = 2) by Carleson and Sjolin in 1972; open in general for n ≥ 3."
+  ],
+  "narration": {
+    "title": "Take a signal, keep its low frequencies, and gently fade out the high ones. The strength of that fade is a knob called delta.",
+    "statement": "Bochner–Riesz smooths a Fourier integral by one minus the frequency over R, squared, raised to the power delta. The conjecture pins down exactly which L-p spaces this stays bounded on.",
+    "background": "With no smoothing the reconstruction overshoots and rings near a jump. Turn up delta and the ringing melts away — that convergence is what delta buys you.",
+    "why": "The bigger delta is, the wider the window of exponents p that work. L-two always works; the fight is over small delta, below the critical index n minus one over two.",
+    "impact": "Answering it would ripple through the hardest problems in analysis — it sits atop Fourier restriction and the Kakeya needle problem. It's solved in the plane, but open for n at least three."
+  }
+}
