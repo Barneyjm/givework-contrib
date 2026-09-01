@@ -1,0 +1,28 @@
+{
+  "name": "The Borel Conjecture",
+  "subtitle": "Topological rigidity of aspherical manifolds",
+  "statement": "Two closed aspherical manifolds with isomorphic fundamental groups are homeomorphic.",
+  "tex": "\\pi_1(M)\\cong\\pi_1(N)\\ \\Longrightarrow\\ M\\approx N",
+  "background": [
+    "A manifold is aspherical when its universal cover is contractible.",
+    "The torus is aspherical: its universal cover unrolls into the flat plane.",
+    "Its fundamental group is the lattice of deck translations acting on that plane."
+  ],
+  "why": [
+    "For aspherical manifolds the fundamental group already fixes the homotopy type.",
+    "So Borel asks whether homotopy sameness forces true topological sameness.",
+    "Without asphericity that fails: lens spaces are homotopy equivalent but not homeomorphic."
+  ],
+  "impact": [
+    "The ultimate rigidity: the fundamental group as a complete blueprint for the space.",
+    "Confirmed in low dimensions and for many groups; open in general.",
+    "The smooth version is false, so the conclusion is homeomorphism, not diffeomorphism."
+  ],
+  "narration": {
+    "title": "This is the Borel conjecture, a claim that a single group can pin down the entire shape of a space.",
+    "statement": "Take two closed aspherical manifolds; if their fundamental groups agree, Borel says the spaces must be the same, up to homeomorphism.",
+    "background": "A manifold is aspherical when its universal cover is contractible, like the torus, whose cover unrolls into the flat plane tiled by its fundamental group.",
+    "why": "For such spaces the fundamental group already fixes the homotopy type, so Borel is really asking whether homotopy alone forces topological sameness, something that fails for spaces like lens spaces.",
+    "impact": "It is the ultimate rigidity statement, the group as a complete blueprint: confirmed in low dimensions and for many groups, false for smooth structure, and open in general."
+  }
+}
