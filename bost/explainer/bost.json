@@ -1,0 +1,26 @@
+{
+  "name": "Bost Conjecture",
+  "subtitle": "An L¹ cousin of Baum–Connes that dodges the expander wall",
+  "statement": "The Baum–Connes-style assembly map with coefficients in the Banach algebra L¹(G) is an isomorphism.",
+  "tex": "\\mu_{L^1}\\colon K^{G}_{*}(\\underline{E}G)\\ \\xrightarrow{\\ \\cong\\ }\\ K_{*}\\big(L^{1}(G)\\big)",
+  "background": [
+    "The group ring ℂ[G] completes to several algebras; two carry the K-theory that matters here.",
+    "For G = ℤ it is concrete: Laurent polynomials ⊂ the Wiener algebra L¹(ℤ) ⊂ C(𝕋) = C*_r(ℤ).",
+    "L¹(G) uses the norm ∑|f(g)|; the reduced C*-algebra uses the operator norm, so ||f||_∞ ≤ ||f||₁."
+  ],
+  "why": [
+    "Baum–Connes WITH COEFFICIENTS is false: Gromov's expander (monster) groups are counterexamples (Higson–Lafforgue–Skandalis, 2002).",
+    "Expander graphs are sparse yet hard to cut — a uniform spectral gap the C*-completion can feel."
+  ],
+  "impact": [
+    "The L¹ assembly map sidesteps the expander obstruction; Lafforgue's Banach KK-theory gives injectivity for large classes of groups.",
+    "If it is also onto, the same K-theory payoffs — Novikov-type consequences — follow on a cleaner route."
+  ],
+  "narration": {
+    "title": "Meet the Bost conjecture — a gentler relative of Baum–Connes that may sidestep the wall expanders build.",
+    "statement": "It predicts that one map, the assembly map taken with coefficients in the Banach algebra L-one of the group, is an isomorphism.",
+    "background": "A group's convolution ring can be completed in different ways; for the integers the L-one norm gives the Wiener algebra sitting strictly inside the continuous functions on the circle, where the sup norm never exceeds the sum of Fourier coefficients.",
+    "why": "This matters because the C-star version already fails — Gromov's expander groups break Baum–Connes with coefficients, their graphs carrying a stubborn spectral gap the operator norm can feel.",
+    "impact": "The L-one assembly map is known to be injective for wide classes of groups and is conjectured onto, so proving Bost would deliver the same K-theory prizes, like the Novikov conjecture, without ever hitting the expander wall."
+  }
+}
