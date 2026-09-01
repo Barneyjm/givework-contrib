@@ -1,0 +1,6 @@
+{
+  "runtime": "python3",
+  "entrypoint": "reconstruction_basis.py",
+  "requires": ["networkx", "pulp", "nauty(geng on PATH)"],
+  "description": "Minimal reconstruction-basis search: injectivity of induced-subgraph-count vectors on n-vertex graphs + greedy/ILP set cover to extract and re-verify a minimal separating motif family."
+}
