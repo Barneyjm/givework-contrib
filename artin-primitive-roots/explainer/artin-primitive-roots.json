@@ -1,0 +1,30 @@
+{
+  "name": "Artin's Conjecture on Primitive Roots",
+  "subtitle": "When do the powers of one number sweep every remainder?",
+  "statement": "Every integer that is neither -1 nor a perfect square is a primitive root modulo infinitely many primes.",
+  "tex": "\\operatorname{ord}_p(g) = p-1",
+  "background": [
+    "Modulo a prime p, the nonzero remainders 1, 2, ..., p-1 form a cyclic group of size p-1 under multiplication.",
+    "g is a primitive root mod p when its powers g^1, g^2, ..., g^{p-1} run through EVERY nonzero remainder -- equivalently, the multiplicative order of g is exactly p-1.",
+    "Modulo 11, doubling gives 1, 2, 4, 8, 5, 10, 9, 7, 3, 6 and back to 1 -- all ten remainders, so 2 is a primitive root mod 11.",
+    "Modulo 7 doubling stalls at 1, 2, 4 (order 3, not 6), so 2 is not a primitive root mod 7.",
+    "-1 has order 2, and a perfect square is always a quadratic residue, so neither can have order p-1 for an odd prime -- hence they are excluded."
+  ],
+  "why": [
+    "It is the most basic question about the multiplicative structure mod p: does one fixed number generate all the others, and for how many primes?",
+    "Artin further predicted a density: for g = 2 the fraction of primes with 2 as a primitive root approaches Artin's constant, about 0.3739558.",
+    "The running fraction over the primes visibly settles toward that value, matching the prediction."
+  ],
+  "impact": [
+    "Under the Generalized Riemann Hypothesis, Hooley proved the conjecture (with the predicted density) in 1967.",
+    "Unconditionally it remains open for every single integer -- it is not proved for even one specific g.",
+    "Heath-Brown (1986) showed at most two primes can be exceptions, so at least one of 2, 3, 5 is a primitive root for infinitely many primes -- but no one can say which."
+  ],
+  "narration": {
+    "title": "Pick a whole number, say two. Keep doubling as you go around the ring of remainders modulo a prime. Do you eventually land on every one? That simple question is Artin's conjecture.",
+    "statement": "Modulo eleven, doubling marches one, two, four, eight, five, ten, nine, seven, three, six, and back to one, sweeping all ten remainders. When that happens we call two a primitive root modulo eleven.",
+    "background": "Modulo seven it stalls: one, two, four, and straight back to one, touching only three remainders. The powers fill everything exactly when the order of g equals p minus one, which is impossible for minus one or a perfect square.",
+    "why": "So for which primes is two a primitive root? They never stop appearing. Track the running fraction and it settles toward Artin's constant, about zero point three seven four, his precise prediction for how common they are.",
+    "impact": "Assuming the Generalized Riemann Hypothesis, Hooley proved all of this in nineteen sixty-seven. Yet unconditionally we cannot confirm it for even one number. Heath-Brown showed at least one of two, three, or five works, but not which."
+  }
+}
