@@ -1,0 +1,28 @@
+{
+  "name": "The Tamagawa Number Conjecture",
+  "subtitle": "Bloch–Kato: special L-values from Galois cohomology",
+  "statement": "For a motive M, the special value of its L-function at an integer equals a period times a regulator times the order of a Galois cohomology group — the Tamagawa number of M should be 1.",
+  "tex": "L(M,n)\\;\\doteq\\;\\Omega\\cdot R\\cdot \\# H^1_f(\\mathbf{Q},M)",
+  "background": [
+    "The class number formula is the oldest special-value law: the residue of a Dedekind zeta function at s=1 is built from arithmetic invariants.",
+    "For the Gaussian field Q(i), zeta_{Q(i)}(s) = zeta(s) * beta(s), so the residue at s=1 is beta(1) = pi/4 (Leibniz's series).",
+    "The same pi/4 comes from the invariants: 2^{r1}(2pi)^{r2} h R / (w sqrt|d|) with r1=0, r2=1, h=1, R=1, w=4, |d|=4."
+  ],
+  "why": [
+    "Beilinson's conjectures compute such L-values only up to an unknown nonzero rational factor, via regulators.",
+    "Bloch and Kato's integral refinement pins that rational factor exactly, using the order of a Galois cohomology group measured by a Tamagawa measure.",
+    "So the class number formula, and the special values of the Riemann zeta function, become instances of one universal formula."
+  ],
+  "impact": [
+    "Proven for the class number formula (Dirichlet, Dedekind) and for Tate / Dirichlet motives; open in general.",
+    "The conjecture for the motive h^1 of an elliptic curve is the Birch and Swinnerton-Dyer conjecture.",
+    "One law behind many special-value formulas, formulated by Bloch and Kato in 1990."
+  ],
+  "narration": {
+    "title": "This is the Bloch–Kato, or Tamagawa number, conjecture — a single law tying the special values of L-functions to arithmetic.",
+    "statement": "It predicts that a motive's L-value at an integer equals a period times a regulator times the size of a Galois cohomology group — measured by a Tamagawa number that should be one.",
+    "background": "Its oldest shadow is the class number formula: for the Gaussian integers the residue of the Dedekind zeta function at s equals one is pi over four, reached both by Leibniz's alternating series and by the arithmetic invariants.",
+    "why": "Beilinson computed such L-values only up to a rational factor; Bloch and Kato's integral refinement pins that factor down exactly through Galois cohomology, so the class number formula becomes one case of a universal formula.",
+    "impact": "Proven for the class number formula and for Tate motives and still open in general, it contains Birch and Swinnerton-Dyer as the elliptic-curve case — one conjecture behind many."
+  }
+}
