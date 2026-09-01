@@ -1,0 +1,1 @@
+{"runtime": "python3", "entrypoint": "legendre_sos.py", "dependencies": ["numpy", "sympy", "cvxpy"], "description": "Moment/SoS infeasibility pipeline + exact rational certificate verifier for compressed length-333 Legendre pairs"}
