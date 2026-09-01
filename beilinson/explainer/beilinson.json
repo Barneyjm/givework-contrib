@@ -1,0 +1,33 @@
+{
+  "name": "The Beilinson Conjecture",
+  "subtitle": "Special L-values are regulators",
+  "statement": "Special values of motivic L-functions are, up to rational factors, regulators of motivic cohomology.",
+  "tex": "L^{*}(M,\\,n)\\;=\\;c\\,\\cdot\\,R(M),\\qquad c\\in\\mathbb{Q}^{\\times}",
+  "background": [
+    "Dirichlet's class number formula (1830s).",
+    "F a number field, ζ_F(s) its Dedekind zeta function.",
+    "Res_{s=1} ζ_F(s) = 2^{r₁}(2π)^{r₂} h R / (w√|d|).",
+    "R = covolume of the unit lattice under the log embedding.",
+    "Proven — the program's oldest, lowest rung."
+  ],
+  "why": [
+    "Birch–Swinnerton-Dyer, for an elliptic curve E/ℚ.",
+    "ord_{s=1} L(E,s) = rank of E(ℚ).",
+    "The leading term features the regulator: covolume of E(ℚ) under the Néron–Tate height.",
+    "A Clay Millennium Problem — known for analytic rank 0 and 1."
+  ],
+  "impact": [
+    "One law: L*(M,n) = rational × covolume, for every motive.",
+    "Class number formula (Dirichlet) — proven.",
+    "ζ_F at s ≥ 2 (Borel) — proven.",
+    "BSD (elliptic curves) — open in general.",
+    "Beilinson: units → points → motivic cohomology, one regulator."
+  ],
+  "narration": {
+    "title": "Some of the deepest numbers in mathematics — the special values of L-functions — are the subject of one sweeping prediction: the Beilinson conjecture.",
+    "statement": "It says every such value equals, up to an ordinary rational number, a regulator: the covolume of a natural lattice, the determinant measuring how arithmetic objects sit in space.",
+    "background": "Its oldest rung is a theorem. Dirichlet's class number formula reads the residue of a number field's zeta function straight off the regulator of its units.",
+    "why": "One rung up sits Birch and Swinnerton-Dyer, still a Millennium Prize problem, where the lattice is built from the rational points on an elliptic curve.",
+    "impact": "Beilinson saw these as one statement. From units to points to motivic cohomology, a single law — special value equals rational times regulator — climbs the whole tower."
+  }
+}
