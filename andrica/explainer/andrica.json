@@ -1,0 +1,31 @@
+{
+  "name": "Andrica's Conjecture",
+  "subtitle": "How fast can the gap to the next prime grow?",
+  "statement": "For every pair of consecutive primes, the square roots differ by less than one: sqrt(p_{n+1}) - sqrt(p_n) < 1.",
+  "tex": "\\sqrt{p_{n+1}} - \\sqrt{p_n} < 1",
+  "background": [
+    "Primes thin out as numbers grow, and the gaps between them slowly widen.",
+    "Andrica measures those gaps on a square-root scale instead of a linear one.",
+    "Define A_n = sqrt(p_{n+1}) - sqrt(p_n). Plotted for every prime, the values stay tiny.",
+    "The largest value ever found is sqrt(11) - sqrt(7), about 0.6708, at the gap from 7 to 11.",
+    "No pair of consecutive primes has ever pushed A_n as high as 1."
+  ],
+  "why": [
+    "A_n < 1 is exactly the same as saying the prime gap g_n = p_{n+1} - p_n stays below 2*sqrt(p_n) + 1.",
+    "So Andrica is a clean, checkable claim that gaps grow no faster than about the square root of the prime.",
+    "That square-root ceiling is far tighter than the general bounds we can currently prove."
+  ],
+  "impact": [
+    "The best proven unconditional gap bound is g_n much less than p_n^0.525 (Baker-Harman-Pintz, 2001).",
+    "Andrica needs the exponent to be 1/2 = 0.500, just below what is proven -- a narrow open sliver.",
+    "Even the Riemann Hypothesis only gives gaps up to sqrt(p_n) times a log factor, not quite enough.",
+    "A proof would sharpen our picture of how regularly primes are spaced. It remains open."
+  ],
+  "narration": {
+    "title": "Prime numbers thin out as they climb, but never too fast. Andrica's conjecture tries to pin down exactly how fast.",
+    "statement": "Take two consecutive primes and compare their square roots. Andrica claims that jump is always less than one.",
+    "background": "Plot that jump for every prime and the points hug the floor. The record is only about 0.67, set way back at the gap from seven to eleven.",
+    "why": "It is really a statement about prime gaps: the distance to the next prime always stays below roughly twice the square root of where you are.",
+    "impact": "That is a razor's edge, sharper than our best proven gap bounds, and even the Riemann Hypothesis does not quite reach it. It is still open."
+  }
+}
