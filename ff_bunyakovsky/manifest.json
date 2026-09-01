@@ -1,0 +1,6 @@
+{
+  "runtime": "pari-gp",
+  "entrypoint": "ff_bunyakovsky.gp",
+  "min_version": "2.11",
+  "description": "Exact function-field Bateman-Horn/Bunyakovsky analog over F_q[t]: empirical irreducible-specialization counts (two independent methods), partial singular series, naive expectation E_d, and correction kappa."
+}
