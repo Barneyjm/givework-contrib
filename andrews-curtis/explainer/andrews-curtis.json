@@ -1,0 +1,31 @@
+{
+  "name": "Andrews–Curtis conjecture",
+  "subtitle": "Can three simple moves untangle any presentation of the trivial group?",
+  "statement": "Every balanced presentation of the trivial group can be transformed into the trivial presentation ⟨x, y, … | x, y, …⟩ by a finite sequence of Andrews–Curtis moves: Nielsen transformations on the relators, conjugation of a relator, and stabilization (adding or removing a generator together with a relator equal to that generator).",
+  "tex": "\\langle x,y \\mid x^{2}yx^{-1},\\ yxy\\rangle \\;\\longrightarrow\\; \\langle x,y \\mid x,\\ y\\rangle",
+  "background": [
+    "A presentation is balanced when it has equally many relators and generators.",
+    "Nielsen transformation: replace a relator r_i by r_i r_j^{± 1} (or r_j^{± 1} r_i), invert a relator, or permute the relators.",
+    "Conjugation: replace a relator r by w r w^{-1} for a word w.",
+    "Stabilization: add a new generator z together with the relator z (or delete such a matched pair).",
+    "These moves preserve the group, so a presentation of the trivial group stays a presentation of the trivial group.",
+    "Posed by J. J. Andrews and M. L. Curtis in 1965; it remains open in general."
+  ],
+  "why": [
+    "It is entangled with low-dimensional topology: Zeeman's collapsibility conjecture implies both the Poincaré conjecture and the Andrews–Curtis conjecture.",
+    "The Poincaré conjecture is now proved, so that implication does not settle Andrews–Curtis; the question is linked to contractible 2-complexes and smooth 4-dimensional topology.",
+    "Because AC-moves can lengthen words before shortening them, the space of reductions is enormous and non-monotone, which is what makes the search genuinely hard."
+  ],
+  "impact": [
+    "The Akbulut–Kirby presentations AK(n) = ⟨x, y | x^n = y^{n+1}, xyx = yxy⟩ are balanced presentations of the trivial group and the best-known candidate counterexamples.",
+    "AK(2) is known to be AC-trivial (reducible to the trivial presentation).",
+    "Larger AK(n) have long resisted reduction and remain candidate counterexamples, attacked with extensive and modern AI-guided computer search."
+  ],
+  "narration": {
+    "title": "This is the Andrews and Curtis conjecture — a question about how far three simple moves can simplify a group presentation.",
+    "background": "The moves are humble: multiply one relator by another, conjugate a relator, or stabilize by adding a fresh generator and a relator that kills it.",
+    "statement": "The conjecture says every balanced presentation of the trivial group can be untangled back to the bare presentation x, y — watch these two tangled relators collapse to just x and y.",
+    "why": "It matters because it is entangled with low-dimensional topology: Zeeman's collapsibility conjecture would imply it, and it brushes against smooth four-dimensional Poincaré-style questions.",
+    "impact": "The Akbulut and Kirby presentations are the famous suspects — the n equals two case reduces, while the larger ones are long-standing candidate counterexamples still resisting even heavy computer search."
+  }
+}
