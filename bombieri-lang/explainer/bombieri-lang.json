@@ -1,0 +1,28 @@
+{
+  "name": "Bombieri–Lang Conjecture",
+  "subtitle": "Geometry dictates arithmetic",
+  "statement": "On a variety of general type over a number field, the rational points are not Zariski dense.",
+  "tex": "X \\text{ of general type over } K \\;\\Longrightarrow\\; X(K)\\ \\text{not Zariski dense}",
+  "background": [
+    "Genus 0 (a conic): infinitely many rational points — dense.",
+    "Genus 1 (elliptic curve): rational points form a finitely generated group (Mordell–Weil).",
+    "Genus ≥ 2 (general type): only finitely many rational points — Faltings' theorem (1983)."
+  ],
+  "why": [
+    "General type = maximal Kodaira dimension: the variety curves as sharply as possible.",
+    "Lang's program: such geometry should force the arithmetic to be scarce.",
+    "Proven only for curves (Faltings); wide open in dimension ≥ 2."
+  ],
+  "impact": [
+    "Caporaso–Harris–Mazur (1997): it would give a uniform bound N(g,K) on the number of rational points of every genus-g curve.",
+    "It underpins much of Lang's conjectural program linking hyperbolicity to rational points.",
+    "Qualitative geometry would become quantitative arithmetic control."
+  ],
+  "narration": {
+    "title": "On the most sharply curved shapes in geometry, the rational solutions can never spread out everywhere. That is the Bombieri–Lang conjecture.",
+    "statement": "It predicts that on any variety of general type over a number field, the rational points are not Zariski dense — they all pile up on a smaller sub-shape.",
+    "background": "For curves we already see it: genus zero is packed with rational points, genus one gives a finitely generated group, and genus two or higher — general type — has only finitely many, a theorem of Faltings.",
+    "why": "The pattern is that geometry dictates arithmetic: the higher a variety's Kodaira dimension, the scarcer its rational points. This is the heart of Lang's program.",
+    "impact": "If it holds, uniformity follows: Caporaso, Harris and Mazur showed it would bound the rational points on every genus-g curve by a single constant depending only on the genus and the field."
+  }
+}
