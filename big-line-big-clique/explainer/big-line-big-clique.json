@@ -1,0 +1,27 @@
+{
+  "name": "Big-line-big-clique conjecture",
+  "subtitle": "Growth forces order: a long line or a large clique",
+  "statement": "For all k and l, every sufficiently large finite planar point set contains l collinear points or k points that are pairwise mutually visible.",
+  "tex": "\\forall\\,k,l\\ \\ \\exists\\,N:\\quad |P|\\ge N \\;\\Rightarrow\\; \\ell\\text{-collinear} \\ \\lor\\ k\\text{-clique}",
+  "background": [
+    "Two points of the set see each other when the open segment between them contains no other point of the set.",
+    "Points crowded onto a line block one another: among l collinear points the largest mutually-visible set is only 2.",
+    "In general position (no three points collinear) every pair is visible, so the whole set is one clique.",
+    "The visibility graph has the points as vertices and mutually-visible pairs as edges; a clique is a pairwise-visible set."
+  ],
+  "why": [
+    "A Ramsey-type dichotomy: as a finite point set grows without bound, structure is forced to appear.",
+    "Collinearity is the only obstruction to visibility, so a set with no long line cannot avoid a large clique."
+  ],
+  "impact": [
+    "Ties visibility graphs to Ramsey theory and to the geometry of general-position point sets.",
+    "Partial results are known, but the conjecture remains open in general."
+  ],
+  "narration": {
+    "title": "When does a scattered cloud of points in the plane have to contain hidden order?",
+    "statement": "The big-line-big-clique conjecture says a large enough point set must hold either many points on a single line, or many points that all see each other.",
+    "background": "Two points see each other when nothing sits between them, so points packed onto a line block one another, while points that are spread out can all be mutually visible.",
+    "why": "It is a Ramsey-type dichotomy: as the point set grows you cannot escape both a long line and a large clique, so order is forced to emerge.",
+    "impact": "It links visibility graphs with Ramsey theory; partial results are known, but in general the conjecture is still open."
+  }
+}
