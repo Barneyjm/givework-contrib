@@ -1,0 +1,30 @@
+{
+  "name": "Artin conjecture (L-functions)",
+  "subtitle": "Are the L-functions of Galois symmetries perfectly smooth?",
+  "statement": "For every nontrivial irreducible representation rho of the Galois group of a number field extension, the Artin L-function L(s, rho) is entire (holomorphic on all of C).",
+  "tex": "\\zeta_L(s) \\;=\\; \\prod_{\\rho} L(s,\\rho)^{\\dim \\rho}",
+  "background": [
+    "For a Galois extension L/K, each irreducible representation rho of Gal(L/K) has an Artin L-function L(s,rho) = prod_p det(1 - rho(Frob_p) p^{-s})^{-1}, a product over primes.",
+    "This Euler product converges only for Re(s) > 1.",
+    "Brauer's induction theorem gives every L(s,rho) a meromorphic continuation to all of C.",
+    "But Brauer's expression uses negative exponents, so it does not rule out poles: whether any appear is the open question."
+  ],
+  "why": [
+    "The Dedekind zeta function factors as zeta_L(s) = prod_rho L(s,rho)^{dim rho}; the trivial representation contributes zeta_K(s), which has a simple pole at s = 1.",
+    "Concretely for Gal = S_3 (splitting field of x^3 - x - 1): zeta_L(s) = zeta(s) * L(s,eps) * L(s,rho)^2, with dims 1, 1, 2.",
+    "So the product of the nontrivial factors equals zeta_L/zeta_K and is holomorphic, but that alone does not force each factor to be pole-free.",
+    "For 1-dimensional rho, Artin reciprocity identifies L(s,rho) with a Hecke (Dirichlet) L-function, which is entire; the conjecture asserts this for every nontrivial irreducible rho."
+  ],
+  "impact": [
+    "A cornerstone of non-abelian class field theory.",
+    "It follows from the strong Artin conjecture (rho is automorphic), part of the Langlands program.",
+    "Known for 1-dimensional (abelian) rho and for some 2-dimensional cases; open in general."
+  ],
+  "narration": {
+    "title": "Every number field hides a symmetry group, and every symmetry carries an L-function, an infinite product over the primes. Artin asked a deceptively simple question about these functions: are they perfectly smooth?",
+    "statement": "Split a field's zeta function into pieces, one for each irreducible symmetry. The trivial symmetry carries a pole. Artin's conjecture says every other piece is entire, holomorphic everywhere, with no pole at all.",
+    "background": "Each Artin L-function is built from how primes factor, encoded by the Frobenius at each prime. Brauer proved these functions extend to the whole complex plane, but his method leaves room for poles to sneak in. The conjecture forbids them.",
+    "why": "Watch the real axis. The zeta function blows up at s equals one, a genuine pole. A nontrivial Dirichlet L-function stays finite everywhere. For abelian symmetries Artin proved exactly this, through his reciprocity law. The conjecture claims it for all of them.",
+    "impact": "This is the keystone of non-abelian class field theory. Langlands' program predicts every Artin representation is automorphic, and that alone would make every one of these L-functions entire, settling Artin's question completely."
+  }
+}
