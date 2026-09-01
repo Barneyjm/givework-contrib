@@ -1,0 +1,31 @@
+{
+  "name": "Brennan's Conjecture",
+  "subtitle": "How violently can a conformal map stretch?",
+  "statement": "For a conformal map f of a simply connected planar domain Ω onto the unit disk, the integral of |f'|^p over Ω is finite for every p with 4/3 < p < 4.",
+  "tex": "\\int_{\\Omega} |f'(z)|^{p}\\,dA \\;<\\; \\infty \\qquad \\tfrac{4}{3} < p < 4",
+  "background": [
+    "Posed by James E. Brennan in 1978.",
+    "The extremal shape is the plane slit along a ray — the Koebe example.",
+    "At a slit tip a conformal map is square-root-like: f'(z) ~ (z−z0)^(−1/2).",
+    "So |f'|^p ~ r^(−p/2), and ∫ r^(1−p/2) dr converges exactly when p < 4."
+  ],
+  "why": [
+    "Changing variables with g = f⁻¹ gives ∫_Ω |f'|^p dA = ∫_𝔻 |g'|^{2−p} dA.",
+    "Equivalently ∫_𝔻 |g'|^{−t} dA < ∞ for all t < 2; the borderline t = 2 (p = 4) is the deep case.",
+    "The exponent ties Brennan to the universal integral means spectrum: B(−2) = 1.",
+    "It governs the multifractal spectrum of harmonic measure on the boundary."
+  ],
+  "impact": [
+    "The window (4/3, 4) is sharp — both endpoints fail for the slit example.",
+    "Known on a sub-range; the hard endpoint near p = 4 is still open.",
+    "A proof would pin down the extremal distortion of every conformal map.",
+    "It would fix the universal integral means spectrum at t = −2."
+  ],
+  "narration": {
+    "title": "A conformal map bends the plane yet preserves every angle. Brennan's conjecture asks exactly how violently such a map is allowed to stretch.",
+    "statement": "Take any conformal map f from a simply connected domain onto the unit disk. Brennan conjectured that the integral of the p-th power of the modulus of f prime over the domain stays finite for every p strictly between four thirds and four.",
+    "background": "The bound comes from one extremal shape, the plane cut along a slit. Near the tip the map behaves like a square root, so the modulus of f prime grows like r to the minus one half, and the integral converges precisely when p is below four.",
+    "why": "Substituting the inverse map turns this into the finiteness of the integral of the modulus of g prime raised to minus t over the disk for t below two, a statement about harmonic measure and the integral means spectrum at their sharpest exponent.",
+    "impact": "Both endpoints are sharp, and while the conjecture holds on part of the range, the hard end near p equals four is still open. Settling it would pin down the extreme distortion of every conformal map and fix the universal integral means spectrum at t equals minus two."
+  }
+}
