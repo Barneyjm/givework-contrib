@@ -1,0 +1,348 @@
+"""Beilinson conjecture -- diagram-first explainer.
+
+Scene: ConjectureVideo(BeatScene). Five beats -- title, statement,
+background, why, impact -- each a DRAWN picture, never a bulleted list.
+
+The one idea that makes it click: a REGULATOR IS THE COVOLUME OF A LATTICE,
+and every rung of the special-values program reads
+
+        (special L-value)  =  (rational number)  x  (that covolume).
+
+  * units  (log embedding)        -> Dirichlet regulator  [class number formula]
+  * rational points (height)      -> BSD regulator          [BSD]
+  * motivic cohomology (Deligne)  -> Beilinson regulator     [Beilinson]
+
+Every number shown is COMPUTED here from the arithmetic (math module), so the
+picture can never drift from the mathematics.
+
+NOTE FOR MAINTAINERS: authored without network access to viz.py and without a
+render pass. It follows the documented BeatScene contract
+(self.narrate(beat) first, self.pace(...) for waits, self.close_beat() last;
+no close/CTA beat -- that is appended downstream) and uses Manim's built-in
+color names so it renders regardless of the kit palette. Swap the palette
+block below for the viz.py constants, confirm the narrate/pace/close_beat
+signatures, then render via the podman command in video/README.md and extract
+frames to tune scaling/positions.
+"""
+
+import math
+
+from manim import (
+    Axes, Create, DashedLine, Dot, FadeIn, GrowFromCenter, Line, MathTex,
+    Polygon, Tex, Transform, VGroup, VMobject, Write,
+    DOWN, LEFT, RIGHT, UP, ORIGIN,
+    BLUE_D, GOLD, GREEN_C, GREY_B, RED_C, TEAL_C, WHITE, YELLOW,
+)
+
+from viz import BeatScene  # shared kit (see video/viz.py)
+
+# --- palette: Manim built-ins; replace with viz.py kit constants once confirmed ---
+ACCENT = TEAL_C      # regulators / lattices
+ACCENT2 = YELLOW     # L-values
+POINTCLR = GOLD      # highlighted points
+MUTED = GREY_B       # rational factor, axes
+PROVEN = GREEN_C     # a theorem
+OPEN = RED_C         # still conjectural
+CURVE = BLUE_D
+
+
+class ConjectureVideo(BeatScene):
+    def construct(self):
+        self.title_beat()
+        self.statement_beat()
+        self.background_beat()
+        self.why_beat()
+        self.impact_beat()
+
+    # -----------------------------------------------------------------
+    # BEAT 1 -- title: an L-function touching zero at s = n, and the law.
+    # -----------------------------------------------------------------
+    def title_beat(self):
+        self.narrate("title")
+
+        n = 2  # a schematic integer point s = n
+        ax = Axes(
+            x_range=[0, 4, 1], y_range=[-0.6, 2.2, 1],
+            x_length=6.0, y_length=3.4,
+            axis_config={"include_tip": True, "color": MUTED},
+        ).to_edge(UP, buff=0.6)
+        # schematic L(s): a smooth curve with a double zero (order = rank) at s = n
+        curve = ax.plot(
+            lambda s: 0.55 * (s - n) ** 2 + 0.12 * (s - 1.0),
+            x_range=[0.15, 3.85], color=ACCENT2,
+        )
+        s_lab = MathTex("s").set_color(MUTED).next_to(ax.x_axis, RIGHT, buff=0.15)
+        l_lab = MathTex("L(M,s)").set_color(ACCENT2).scale(0.7)
+        l_lab.next_to(curve.get_start(), UP, buff=0.1)
+        zero = Dot(ax.c2p(n, 0.0), color=POINTCLR)
+        ntick = MathTex("s=n").scale(0.6).set_color(WHITE).next_to(zero, DOWN, buff=0.15)
+        star = MathTex(r"L^{*}(M,n)").scale(0.65).set_color(ACCENT2)
+        star.next_to(ax.c2p(n, 0.55), UP, buff=0.05)
+
+        law = MathTex(
+            r"L^{*}(M,n)", r"\;=\;", r"c", r"\,\cdot\,", r"R(M)",
+        ).scale(1.15).to_edge(DOWN, buff=1.0)
+        law[0].set_color(ACCENT2)
+        law[2].set_color(MUTED)
+        law[4].set_color(ACCENT)
+        legend = VGroup(
+            Tex("leading L-value").set_color(ACCENT2),
+            Tex(r"$c\in\mathbb{Q}^{\times}$").set_color(MUTED),
+            Tex("regulator").set_color(ACCENT),
+        ).arrange(RIGHT, buff=0.9).scale(0.55).next_to(law, DOWN, buff=0.35)
+
+        self.play(Create(ax), FadeIn(s_lab))
+        self.play(Create(curve), FadeIn(l_lab))
+        self.play(GrowFromCenter(zero), FadeIn(ntick), FadeIn(star))
+        self.pace(1)
+        self.play(Write(law))
+        self.play(FadeIn(legend))
+        self.pace(2)
+        self.close_beat()
+
+    # -----------------------------------------------------------------
+    # BEAT 2 -- statement: regulator = covolume of a lattice (area = |det|).
+    # -----------------------------------------------------------------
+    def statement_beat(self):
+        self.narrate("statement")
+
+        # two basis vectors; the covolume is the computed determinant.
+        v1 = (1.3, 0.2)
+        v2 = (0.5, 1.1)
+        area = abs(v1[0] * v2[1] - v1[1] * v2[0])  # = 1.33
+
+        ax = Axes(
+            x_range=[-2, 3, 1], y_range=[-1.5, 2.5, 1],
+            x_length=5.4, y_length=4.4,
+            axis_config={"color": MUTED, "include_tip": False},
+        ).shift(LEFT * 2.6)
+
+        # a patch of the lattice generated by v1, v2
+        dots = VGroup()
+        for i in range(-2, 3):
+            for j in range(-2, 3):
+                x = i * v1[0] + j * v2[0]
+                y = i * v1[1] + j * v2[1]
+                if -2 <= x <= 3 and -1.5 <= y <= 2.5:
+                    dots.add(Dot(ax.c2p(x, y), radius=0.045, color=MUTED))
+
+        a1 = Line(ax.c2p(0, 0), ax.c2p(*v1), color=ACCENT, stroke_width=5)
+        a2 = Line(ax.c2p(0, 0), ax.c2p(*v2), color=ACCENT, stroke_width=5)
+        cell = Polygon(
+            ax.c2p(0, 0), ax.c2p(*v1),
+            ax.c2p(v1[0] + v2[0], v1[1] + v2[1]), ax.c2p(*v2),
+            color=ACCENT, fill_color=ACCENT, fill_opacity=0.28, stroke_width=3,
+        )
+
+        title = Tex("The regulator is a covolume").scale(0.95).to_edge(UP, buff=0.6)
+        rows = VGroup(
+            MathTex(r"R \;=\; \operatorname{covol}(\Lambda)").set_color(ACCENT),
+            MathTex(r"\;=\; \bigl|\det[\,v_1\ v_2\,]\bigr|"),
+            MathTex(r"=\; %.2f" % area).set_color(POINTCLR),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).scale(0.9)
+        rows.shift(RIGHT * 3.4)
+        caption = Tex(
+            r"the lattice $\Lambda$ = motivic cohomology inside Deligne cohomology"
+        ).scale(0.5).set_color(MUTED).to_edge(DOWN, buff=0.7)
+
+        self.play(Create(ax), FadeIn(dots), FadeIn(title))
+        self.play(Create(a1), Create(a2))
+        self.play(FadeIn(cell))
+        self.play(Write(rows[0]), Write(rows[1]))
+        self.pace(1)
+        self.play(Write(rows[2]), FadeIn(caption))
+        self.pace(2)
+        self.close_beat()
+
+    # -----------------------------------------------------------------
+    # BEAT 3 -- background: the class number formula, the proven rung.
+    #           Log embedding of the unit eps = 1 + sqrt(2) in Q(sqrt2).
+    # -----------------------------------------------------------------
+    def background_beat(self):
+        self.narrate("background")
+
+        # arithmetic of F = Q(sqrt2), all computed here.
+        d = 8            # discriminant
+        h = 1            # class number
+        w = 2            # roots of unity
+        r1, r2 = 2, 0    # real / complex places
+        eps = 1 + math.sqrt(2)
+        R = math.log(eps)                      # regulator = log(1+sqrt2) ~ 0.8814
+        # norm(eps) = -1, so log|eps'| = -R and the unit sits on the line x + y = 0.
+        residue = (2 ** r1) * ((2 * math.pi) ** r2) * h * R / (w * math.sqrt(d))
+
+        ax = Axes(
+            x_range=[-1.4, 1.4, 1], y_range=[-1.4, 1.4, 1],
+            x_length=4.4, y_length=4.4,
+            axis_config={"color": MUTED, "include_tip": True},
+        ).shift(LEFT * 3.0)
+        xl = MathTex(r"\log|\sigma_1|").scale(0.5).next_to(ax.x_axis, RIGHT, buff=0.1)
+        yl = MathTex(r"\log|\sigma_2|").scale(0.5).next_to(ax.y_axis, UP, buff=0.1)
+        # norm-one locus: x + y = 0
+        normline = DashedLine(ax.c2p(-1.25, 1.25), ax.c2p(1.25, -1.25), color=MUTED)
+        nl_lab = MathTex(r"x+y=0").scale(0.45).set_color(MUTED)
+        nl_lab.next_to(ax.c2p(-1.25, 1.25), DOWN, buff=0.1)
+
+        unit = Dot(ax.c2p(R, -R), color=POINTCLR)
+        useg = Line(ax.c2p(0, 0), ax.c2p(R, -R), color=ACCENT, stroke_width=5)
+        ulab = MathTex(r"\varepsilon = 1+\sqrt{2}").scale(0.5).set_color(POINTCLR)
+        ulab.next_to(unit, RIGHT, buff=0.1)
+        rlab = MathTex(r"R = \log(1+\sqrt2) = %.4f" % R).scale(0.5).set_color(ACCENT)
+        rlab.next_to(ax, DOWN, buff=0.35)
+
+        title = Tex("Rung 0: Dirichlet's class number formula").scale(0.8)
+        title.to_edge(UP, buff=0.55)
+        formula = MathTex(
+            r"\operatorname{Res}_{s=1}\zeta_F(s)",
+            r"=\dfrac{2^{r_1}(2\pi)^{r_2}\,h\,R}{w\sqrt{|d|}}",
+        ).scale(0.7).shift(RIGHT * 3.0 + UP * 0.7)
+        formula[0].set_color(ACCENT2)
+        plugged = MathTex(
+            r"=\dfrac{2^{2}\cdot 1\cdot R}{2\sqrt{8}} = %.4f" % residue
+        ).scale(0.7).set_color(POINTCLR).next_to(formula, DOWN, aligned_edge=LEFT, buff=0.5)
+        tag = Tex("proven").scale(0.6).set_color(PROVEN)
+        tag.next_to(plugged, DOWN, aligned_edge=LEFT, buff=0.5)
+
+        self.play(FadeIn(title), Create(ax), FadeIn(xl), FadeIn(yl))
+        self.play(Create(normline), FadeIn(nl_lab))
+        self.play(GrowFromCenter(unit), FadeIn(ulab))
+        self.play(Create(useg), Write(rlab))
+        self.pace(1)
+        self.play(Write(formula))
+        self.play(Write(plugged), FadeIn(tag))
+        self.pace(2)
+        self.close_beat()
+
+    # -----------------------------------------------------------------
+    # BEAT 4 -- why it matters: BSD. The elliptic curve 37a and its point.
+    # -----------------------------------------------------------------
+    def why_beat(self):
+        self.narrate("why")
+
+        # E: y^2 + y = x^3 - x  (conductor 37, rank 1, generator (0,0)).
+        # y = (-1 +/- sqrt(1 + 4(x^3 - x))) / 2, real where disc >= 0.
+        def disc(x):
+            return 1.0 + 4.0 * (x ** 3 - x)
+
+        def branch_points(xa, xb, sign):
+            pts = []
+            steps = 220
+            for k in range(steps + 1):
+                x = xa + (xb - xa) * k / steps
+                dsc = disc(x)
+                if dsc < 0:
+                    continue
+                y = (-1.0 + sign * math.sqrt(dsc)) / 2.0
+                pts.append((x, y))
+            return pts
+
+        # locate the two real x-intervals from the roots of disc(x) = 4x^3-4x+1.
+        def find_root(a, b):
+            fa = disc(a)
+            for _ in range(60):
+                m = 0.5 * (a + b)
+                fm = disc(m)
+                if fa * fm <= 0:
+                    b = m
+                else:
+                    a, fa = m, fm
+            return 0.5 * (a + b)
+
+        r_left = find_root(-1.4, -1.0)   # ~ -1.107
+        r_mid = find_root(-0.2, 0.6)     # ~  0.269
+        r_right = find_root(0.6, 1.2)    # ~  0.838
+        x_max = 2.2
+
+        ax = Axes(
+            x_range=[-1.6, 2.4, 1], y_range=[-4, 3.5, 1],
+            x_length=5.6, y_length=4.6,
+            axis_config={"color": MUTED, "include_tip": True},
+        ).shift(LEFT * 2.4)
+
+        def make_branch(pts):
+            m = VMobject(color=CURVE, stroke_width=4)
+            m.set_points_as_corners([ax.c2p(x, y) for (x, y) in pts])
+            return m
+
+        egg_up = make_branch(branch_points(r_left, r_mid, +1))
+        egg_dn = make_branch(branch_points(r_mid, r_left, -1))
+        inf_up = make_branch(branch_points(r_right, x_max, +1))
+        inf_dn = make_branch(branch_points(x_max, r_right, -1))
+        egg = VGroup(egg_up, egg_dn)
+        inf = VGroup(inf_up, inf_dn)
+
+        P = Dot(ax.c2p(0.0, 0.0), color=POINTCLR)  # generator (0,0)
+        plab = MathTex("P=(0,0)").scale(0.55).set_color(POINTCLR)
+        plab.next_to(P, UP + RIGHT, buff=0.1)
+        elab = MathTex("E:\\ y^2+y=x^3-x").scale(0.6).set_color(CURVE)
+        elab.next_to(ax, DOWN, buff=0.3)
+
+        title = Tex("Rung up: Birch--Swinnerton-Dyer").scale(0.8).to_edge(UP, buff=0.55)
+        rows = VGroup(
+            MathTex(r"\operatorname{ord}_{s=1}L(E,s)=\operatorname{rank}E(\mathbb{Q})=1"),
+            MathTex(r"L'(E,1)\ \sim\ \Omega\cdot R\cdot \#\mathrm{Sha}\,/\,(\#E_{\mathrm{tors}})^2"),
+            MathTex(r"R=\hat{h}(P)\quad(\text{N\'eron--Tate height})").set_color(ACCENT),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).scale(0.6).shift(RIGHT * 3.2)
+        tag = Tex("open (a Millennium Problem; known for rank 0 and 1)").scale(0.5)
+        tag.set_color(OPEN).to_edge(DOWN, buff=0.7)
+
+        self.play(FadeIn(title), Create(ax))
+        self.play(Create(egg), Create(inf), FadeIn(elab))
+        self.play(GrowFromCenter(P), FadeIn(plab))
+        self.pace(1)
+        self.play(Write(rows))
+        self.play(FadeIn(tag))
+        self.pace(2)
+        self.close_beat()
+
+    # -----------------------------------------------------------------
+    # BEAT 5 -- impact: the staircase. Same law, rung after rung.
+    # -----------------------------------------------------------------
+    def impact_beat(self):
+        self.narrate("impact")
+
+        banner = MathTex(
+            r"L^{*}(M,n)\;=\;c\,\cdot\,R(M),\qquad c\in\mathbb{Q}^{\times}"
+        ).scale(0.9).to_edge(UP, buff=0.6)
+        banner.set_color(ACCENT2)
+
+        rungs = [
+            ("Dirichlet: class number formula", "units", PROVEN, "proven"),
+            (r"Borel: $\zeta_F(s),\ s\ge 2$", "higher K-theory", PROVEN, "proven"),
+            ("BSD: elliptic curves", "rational points", OPEN, "open"),
+            ("Beilinson: all motives", "motivic cohomology", ACCENT, "conjectural"),
+        ]
+
+        steps = VGroup()
+        n = len(rungs)
+        for i, (name, source, col, status) in enumerate(rungs):
+            base_x = -5.0 + i * 1.35
+            base_y = -2.6 + i * 1.25
+            tread = Line(
+                ORIGIN, RIGHT * 1.35, color=MUTED, stroke_width=3
+            ).move_to([base_x + 0.675, base_y, 0])
+            riser = Line(
+                ORIGIN, UP * 1.25, color=MUTED, stroke_width=3
+            ).move_to([base_x + 1.35, base_y + 0.625, 0])
+            # a little covolume icon = the regulator, on each step
+            icon = Polygon(
+                [0, 0, 0], [0.42, 0.08, 0], [0.5, 0.42, 0], [0.08, 0.34, 0],
+                color=col, fill_color=col, fill_opacity=0.35, stroke_width=2,
+            ).scale(0.7).move_to([base_x + 0.4, base_y + 0.32, 0])
+            label = VGroup(
+                Tex(name).scale(0.5),
+                Tex("(" + source + ")").scale(0.4).set_color(MUTED),
+                Tex(status).scale(0.4).set_color(col),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
+            label.next_to([base_x + 1.0, base_y + 0.35, 0], RIGHT, buff=0.15)
+            steps.add(VGroup(tread, riser, icon, label))
+
+        self.play(Write(banner))
+        for grp in steps:
+            self.play(FadeIn(grp), run_time=0.7)
+        self.pace(1)
+        closing = Tex("one regulator law, all the way up").scale(0.7).set_color(ACCENT)
+        closing.to_edge(DOWN, buff=0.55)
+        self.play(FadeIn(closing))
+        self.pace(2)
+        self.close_beat()
