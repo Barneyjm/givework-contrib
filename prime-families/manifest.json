@@ -1,0 +1,9 @@
+{
+  "runtime": "python3",
+  "entrypoint": "family_diffs.py",
+  "description": "Beatty / Piatetski-Shapiro prime family builder and even-difference frequency tabulator (step 1 of the naming-barrier stress test). Pure standard library.",
+  "example_invocations": [
+    "python3 family_diffs.py --family beatty --alpha 1.6180339887 --beta 0 --N 40",
+    "python3 family_diffs.py --family ps --c 1.1 --N 2000000 --top 40"
+  ]
+}
