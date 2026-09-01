@@ -1,0 +1,7 @@
+{
+  "runtime": "c",
+  "entrypoint": "gilbreath_strip.c",
+  "build": "cc -O2 -o gilbreath_strip gilbreath_strip.c -lm",
+  "run": "./gilbreath_strip <start> <cols> <depth> [blocklog_min_len] [csv_stride]",
+  "description": "Exact-integer strip computation of the prime Gilbreath triangle recording Z(k) and B_d(k) to hunt the even-d>=4 obstruction; independent strips parallelize as chunks."
+}
