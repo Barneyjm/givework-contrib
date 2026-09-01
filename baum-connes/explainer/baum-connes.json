@@ -1,0 +1,31 @@
+{
+  "name": "Baum–Connes conjecture",
+  "subtitle": "One map from topology to operators",
+  "statement": "The assembly map from a group's equivariant K-homology to the K-theory of its reduced C*-algebra is an isomorphism.",
+  "tex": "\\mu\\colon\\; K_*^{G}\\big(\\underline{E}G\\big)\\;\\xrightarrow{\\;\\cong\\;}\\; K_*\\big(C^*_r(G)\\big)",
+  "background": [
+    "A discrete group G has a reduced C*-algebra C*_r(G), built from its left-translation operators on ℓ²(G).",
+    "It also has a classifying space for proper actions, EG-bar, a purely topological object.",
+    "The assembly map mu turns geometric cycles on EG-bar into K-theory classes of C*_r(G).",
+    "Model case G = Z: it acts on the line R by translation, and the quotient R/Z is the circle S^1.",
+    "By Fourier / Pontryagin duality the dual of Z is S^1, so C*_r(Z) is isomorphic to C(S^1)."
+  ],
+  "why": [
+    "For G = Z both sides equal the K-theory of the circle: K0 = Z and K1 = Z, and mu is the isomorphism between them.",
+    "In general mu would compute the K-theory of group C*-algebras wholesale, straight from topology.",
+    "Proven for amenable and a-T-menable (Haagerup) groups (Higson–Kasparov) and for hyperbolic groups (Lafforgue).",
+    "Open for general discrete groups; no counterexample to the conjecture itself is known."
+  ],
+  "impact": [
+    "Injectivity of mu implies the Novikov conjecture: higher signatures are homotopy invariants.",
+    "For torsion-free G the full conjecture implies the Kaplansky–Kadison idempotent conjecture: C*_r(G) has no idempotents but 0 and 1.",
+    "A single tool would settle two long-standing conjectures at once for large classes of groups."
+  ],
+  "narration": {
+    "title": "The Baum–Connes conjecture predicts a single bridge between two very different worlds — the topology of a group, and the operators that group generates.",
+    "statement": "It says one map, the assembly map mu, from the equivariant K-homology of the group's classifying space to the K-theory of its reduced C-star algebra, is an isomorphism.",
+    "background": "Take the integers acting on the line by translation. The quotient is a circle; Fourier duality turns the group's C-star algebra into functions on that circle, and both sides of the map become the K-theory of the circle.",
+    "why": "So the map would compute the K-theory of group C-star algebras straight from topology you can draw. It is known for amenable, a-T-menable, and hyperbolic groups, and stays open in general, with no counterexample in sight.",
+    "impact": "Injectivity gives the Novikov conjecture on homotopy invariance of higher signatures; and for torsion-free groups the full conjecture forbids any idempotent but zero and one — the Kaplansky–Kadison conjecture."
+  }
+}
