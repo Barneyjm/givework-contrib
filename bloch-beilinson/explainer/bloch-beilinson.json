@@ -1,0 +1,28 @@
+{
+  "name": "Bloch–Beilinson Conjectures",
+  "subtitle": "A hidden filtration on algebraic cycles",
+  "statement": "The rational Chow groups CH^p(X)_Q of a smooth projective variety X are conjectured to carry a functorial, descending filtration F^0 ⊇ F^1 ⊇ ··· ⊇ F^{p+1} = 0 whose graded pieces are controlled by the cohomology of X and the L-functions of its motive.",
+  "tex": "CH^{p}(X)_{\\mathbb{Q}} = F^{0} \\supseteq F^{1} \\supseteq \\cdots \\supseteq F^{p+1} = 0",
+  "background": [
+    "A Chow group CH^p(X) is the group of codimension-p algebraic cycles on X modulo rational equivalence.",
+    "Two cycles are rationally equivalent when a family of cycles, parametrized by a line, deforms one into the other.",
+    "CH^0(X) = Z and CH^1(X) = Pic(X) are well understood; the higher Chow groups are largely mysterious.",
+    "Mumford showed that a surface carrying a holomorphic 2-form has an 'infinite-dimensional' group of 0-cycles."
+  ],
+  "why": [
+    "Bloch and Beilinson conjecture a single filtration on CH^p(X)_Q that is functorial for correspondences and has finite length p+1.",
+    "The first step F^1 is exactly the cycles that vanish in cohomology; each graded piece Gr_F^nu is predicted to come from the motive H^{2p-nu}(X).",
+    "Beilinson's conjectures tie these graded pieces to special values of motivic L-functions, generalizing the class number formula and Birch–Swinnerton-Dyer."
+  ],
+  "impact": [
+    "A working filtration would impose order on algebraic cycles — the least-understood objects in algebraic geometry.",
+    "It would unify Abel–Jacobi maps, Bloch's conjecture on 0-cycles, and L-value formulas inside one structure."
+  ],
+  "narration": {
+    "title": "On a smooth projective variety the algebraic cycles form Chow groups, and beyond the first few almost nothing is known about them.",
+    "statement": "Bloch and Beilinson conjecture that these rational Chow groups carry one natural finite filtration, from F zero all the way down to zero.",
+    "background": "Two cycles count as equal when a family of cycles sweeps one continuously into the other; that is rational equivalence.",
+    "why": "Just as Birch and Swinnerton-Dyer tie an elliptic curve's rank to its L-function, each graded piece here would be governed by an L-value.",
+    "impact": "It would replace the wild, infinite-dimensional chaos of algebraic cycles with a clean, L-controlled ladder of structure."
+  }
+}
