@@ -1,0 +1,28 @@
+{
+  "name": "Berry–Tabor conjecture",
+  "subtitle": "regular spectra look random",
+  "statement": "For a generic integrable quantum system, the energy levels behave statistically like a Poisson process: their nearest-neighbor spacings are exponentially distributed, P(s)=e^{-s}, with no level repulsion.",
+  "tex": "P(s) = e^{-s}",
+  "background": [
+    "An integrable system has as many conserved quantities as degrees of freedom.",
+    "Semiclassically its levels sit at sums of squared quantum numbers.",
+    "Rectangular billiard: λ = m²/a² + n²/b², one level per lattice point."
+  ],
+  "why": [
+    "Unfolded nearest-neighbor spacings pile up onto P(s) = e^{-s}.",
+    "No level repulsion — the density stays finite as s → 0.",
+    "Clustering and near-degeneracies are the Poisson fingerprint."
+  ],
+  "impact": [
+    "One half of the quantum-chaos dichotomy (with Bohigas–Giannoni–Schmit for chaos).",
+    "Chaotic spectra instead follow Wigner–Dyson random-matrix statistics with level repulsion.",
+    "Stated by Berry and Tabor in 1977; still open in general, proved only for special families."
+  ],
+  "narration": {
+    "title": "Berry and Tabor asked how the quantum energy levels of a well-behaved, integrable system are spaced.",
+    "statement": "Their 1977 conjecture: for a generic integrable system the levels are spaced like a Poisson process, independent and with no repulsion, so near-degeneracies are common.",
+    "background": "Those levels are pure arithmetic — for a rectangular billiard each one is m squared over a squared plus n squared over b squared, one for every lattice point.",
+    "why": "Bin the gaps between neighboring levels and they pile into the exponential curve e to the minus s, the signature of randomness, with levels free to nearly collide.",
+    "impact": "That is one half of the quantum-chaos dichotomy: integrable spectra look Poisson, while chaotic ones repel like the eigenvalues of a random matrix."
+  }
+}
