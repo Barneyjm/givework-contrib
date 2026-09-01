@@ -1,0 +1,1 @@
+{"runtime": "python3", "entrypoint": "hunt_invariant.py", "dependencies": ["numpy", "pandas", "scikit-learn"], "optional_dependencies": ["pysr"], "description": "Leakage-guarded pipeline testing for a global-invariant bias in prime-richness of x^2+bx+c beyond the Bateman-Horn constant."}
