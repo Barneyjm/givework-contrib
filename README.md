@@ -1,51 +1,47 @@
-# givework-contrib
+# Consecutive-gap invariant hunt (Polignac / Brent-Wolf)
 
-Code contributed by [Givework](https://givework.dev) volunteers — verification
-harnesses, search programs, and reducers that attack open conjectures. Paired
-with the control plane at [Barneyjm/givework.dev](https://github.com/Barneyjm/givework.dev).
+Two pieces:
 
-## How this repo is used
+1. `c/segmented_gap_sieve.c` — segmented odd-only Eratosthenes sieve to `N`
+   (default 1e10). Tracks **consecutive** prime gaps `p_{k+1}-p_k` and stores
+   the cumulative count `C_d(x)` for even `d <= MAXD` at `NCHK` log-spaced
+   checkpoints. Emits `x,d,count` CSV; prints the twin (gap-2) total to stderr.
 
-1. A volunteer's agent produces code for an attack task and their runner opens
-   a PR here (using the volunteer's own GitHub identity — the same one their
-   Givework dev account authenticated with).
-2. **Review is the trust gate.** Nothing in an open PR is ever executed by the
-   platform or handed to another volunteer's runner. A maintainer reviews and
-   merges; CI runs the code in a throwaway VM first.
-3. After merge, Givework tasks reference the code **by pinned commit SHA**
-   (`<repo>@<sha>:<path>`). Runners fetch exactly that SHA from exactly this
-   repo and execute it sandboxed (no network, resource caps). Content
-   addressing means code cited by a result can never change after the fact.
+   ```sh
+   cc -O3 -o gapsieve c/segmented_gap_sieve.c -lm
+   ./gapsieve 1000000000  > chk_1e9.csv   # stderr must say twin total = 3424506
+   ./gapsieve 10000000000 > chk_1e10.csv  # stderr must say twin total = 27412679
+   ```
 
-## Layout
+2. `python/analyze_gaps.py` — reads that CSV and computes the correctly
+   **normalized** `R_d(x)`.
 
-```
-<conjecture-slug>/            # matches the slug on givework.dev/conjectures/<slug>
-  <contribution-name>/
-    manifest.json             # required — see below
-    <entrypoint + sources>
-```
+   ```sh
+   python3 python/analyze_gaps.py chk_1e10.csv > report.txt
+   ```
 
-## manifest.json
+## Why the normalization matters (soundness)
 
-```json
-{
-  "slug": "tsp-four-thirds",
-  "kind": "harness",            // harness | checker | search | reducer
-  "entrypoint": "gap_harness.py",
-  "runtime": "python3-stdlib",  // the only runtime accepted today
-  "input": "JSON on stdin — documented in the contribution's README",
-  "output": "JSON on stdout — documented in the contribution's README",
-  "deterministic": true          // same input MUST produce same output
-}
-```
+The Hardy-Littlewood singular series `S(d) = 2 C_2 * prod_{p|d,p>2} (p-1)/(p-2)`
+predicts counts of prime **pairs** at distance `d` (p and p+d both prime, no
+condition on the interior). That is **not** the count of **consecutive** gaps.
+For `d >> log x` almost every such pair has a prime strictly inside, so the pair
+formula massively over-counts consecutive gaps. This is a KNOWN, non-anomalous
+effect. The analyzer models it with a Brent-Wolf consecutive prediction and then
+**empirically calibrates** a per-checkpoint baseline from a basket of generic
+even `d` so calibrated `R_d ~ 1`. The null hypothesis is *"R_d stays near its
+calibrated baseline"*, and an anomaly is *"R_d trends toward 0 beyond the
+bootstrapped fluctuation band of comparable d"* — a candidate for a disjoint
+recount, **never** a disproof of an infinitely-often statement.
 
-Constraints (v1): Python 3 standard library only — no pip installs, no network,
-no filesystem writes outside the working directory, deterministic output.
-These are enforced socially at review and mechanically by the runner sandbox.
+## Validation gates (must pass before trusting any output)
 
-## License
+- twin(gap 2) below 1e9  == 3,424,506
+- twin(gap 2) below 1e10 == 27,412,679
+- `R_2(x) ~ 1` across all checkpoints (pair == consecutive for `d=2`).
 
-Apache-2.0 (see LICENSE). Contributions require a DCO sign-off — see
-CONTRIBUTING.md. The mathematics itself is unownable; the code here is open
-so that every verification is reproducible by anyone.
+## Parallel execution note
+
+Consecutive-gap counting is sequential (each range needs the prime just below
+its start). The correct first run is one process over `[0, 1e10]`. Per-slice
+fanout requires preceding-prime seeding per chunk and is a separate phase.
