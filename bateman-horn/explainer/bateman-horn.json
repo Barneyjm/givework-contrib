@@ -1,0 +1,31 @@
+{
+  "name": "Bateman-Horn conjecture",
+  "subtitle": "A precise asymptotic for how often irreducible polynomials are simultaneously prime.",
+  "statement": "Let f_1,...,f_k be distinct irreducible polynomials with positive leading coefficients whose product has no fixed prime divisor. The number Q(N) of integers n <= N for which f_1(n),...,f_k(n) are all prime is conjectured to satisfy Q(N) ~ (C / (deg f_1 * ... * deg f_k)) * (integral from 2 to N of dt/(ln t)^k), where C = product over primes p of (1 - omega(p)/p)/(1 - 1/p)^k and omega(p) is the number of residues n mod p with f_1(n)*...*f_k(n) = 0 (mod p).",
+  "tex": "Q(N)\\sim\\frac{C}{\\prod_{i}\\deg f_i}\\int_{2}^{N}\\frac{dt}{(\\ln t)^{k}},\\qquad C=\\prod_{p}\\frac{1-\\omega(p)/p}{(1-1/p)^{k}}",
+  "background": [
+    "Prime density near t is about 1/ln t -- the prime number theorem.",
+    "k polynomials prime at once: a naive guess of 1/(ln t)^k.",
+    "For each prime p, omega(p) roots correct the naive rate.",
+    "Hardy-Littlewood found the twin-prime case; Bateman and Horn (1962) made it general."
+  ],
+  "why": [
+    "One linear f(n)=n recovers the prime number theorem.",
+    "f=n and n+2 gives the Hardy-Littlewood twin-prime count.",
+    "f=n^2+1 is Landau's still-open problem on prime values.",
+    "Its qualitative shadow is Schinzel's Hypothesis H."
+  ],
+  "impact": [
+    "A single formula behind every prime-producing polynomial.",
+    "Twin primes, prime k-tuples, and Sophie Germain primes as special cases.",
+    "Predictions that match direct computation to within about a percent.",
+    "Still conjectural -- no nonlinear case is proved."
+  ],
+  "narration": {
+    "title": "How often does a polynomial land on a prime? The Bateman-Horn conjecture gives a startlingly precise answer.",
+    "statement": "It predicts the exact rate at which irreducible polynomials are simultaneously prime: an integral, scaled by one constant built from every prime.",
+    "background": "The heuristic is simple -- a number near t is prime about one time in log t -- and Bateman and Horn correct that guess prime by prime.",
+    "why": "It is the master conjecture: the prime number theorem, twin primes, Landau's n squared plus one, and Schinzel's Hypothesis H are all special cases.",
+    "impact": "Wherever we can count, the prediction is uncanny -- the conjectured curve traces the true number of twin primes almost exactly."
+  }
+}
